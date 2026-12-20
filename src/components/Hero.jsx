@@ -1,64 +1,269 @@
-import { links } from "../data/profile";
+import { heroData } from "../data/HeroData.jsx";
+import { useState, useEffect } from "react";
 
-const LEDGER = [
-    ["Now", "Technology Assurance & Data Analytics, CIMB Niaga"],
-    ["Before", "Data Analyst, D'Busana"],
-    ["Study", "Informatics, UPN \"Veteran\" Jawa Timur · GPA 3.85"],
-];
+const Hero = () => {
+  const [currentText, setCurrentText] = useState('');
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [showCursor, setShowCursor] = useState(true);
+  const [isDownloading, setIsDownloading] = useState(false);
 
-const Hero = () => (
-    <section id="home" className="pt-16">
-        <div className="mx-auto grid max-w-5xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_360px] md:py-24">
-            <div>
-                <p className="font-mono text-xs text-ink-3">Sidoarjo, Indonesia</p>
-                <h1 className="mt-4 text-[40px] font-medium leading-[1.05] tracking-[-0.03em] text-ink sm:text-6xl">
-                    Firhan Ali Sofi
+  // Download handler function
+  const handleDownload = async (e) => {
+    e.preventDefault();
+    setIsDownloading(true);
+
+    try {
+      const response = await fetch(heroData.ctaPrimary.href);
+      
+      if (!response.ok) {
+        throw new Error(`File not found: ${response.status}`);
+      }
+
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      
+      link.href = url;
+      link.download = 'CV-Firhan-Ali-Sofi.pdf';
+      document.body.appendChild(link);
+      link.click();
+      
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+      
+      console.log('✅ Download completed successfully');
+      
+    } catch (error) {
+      console.error('❌ Download failed:', error);
+      alert(`Download failed: ${error.message}. Please try again later.`);
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
+  useEffect(() => {
+    const titles = heroData.title;
+    const currentTitle = titles[currentIndex];
+
+    const typeSpeed = isDeleting ? 100 : 150;
+    const pauseTime = isDeleting ? 500 : 2000;
+
+    const timer = setTimeout(() => {
+      if (!isDeleting) {
+
+        if (currentText.length < currentTitle.length) {
+          setCurrentText(currentTitle.substring(0, currentText.length + 1));
+        } else {
+
+          setTimeout(() => setIsDeleting(true), pauseTime);
+        }
+      } else {
+
+        if (currentText.length > 0) {
+          setCurrentText(currentText.substring(0, currentText.length - 1));
+        } else {
+
+          setIsDeleting(false);
+          setCurrentIndex((prevIndex) => (prevIndex + 1) % titles.length);
+        }
+      }
+    }, typeSpeed);
+
+    return () => clearTimeout(timer);
+  }, [currentText, currentIndex, isDeleting]);
+
+
+  useEffect(() => {
+    const cursorTimer = setInterval(() => {
+      setShowCursor(prev => !prev);
+    }, 500);
+
+    return () => clearInterval(cursorTimer);
+  }, []);
+
+  return (
+    <section id={heroData.id} className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 pt-20 overflow-hidden">
+      <div className="container">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center min-h-screen py-12">
+
+            {/*Content Section*/}
+            <div className="space-y-8" data-aos="fade-right">
+              {/*Nama*/}
+              <div className="space-y-4">
+                <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white">
+                  {heroData.greeting}
                 </h1>
-                <p className="mt-5 max-w-xl text-lg leading-8 text-ink-2">
-                    E-commerce data analyst. I turn marketplace sales data into forecasts, dashboards and the tools a
-                    shop runs on every day.
-                </p>
+                <h2 className="text-2xl lg:text-3xl font-semibold text-gray-700 dark:text-gray-300 flex items-center">
+                  <span className="typing-text">
+                    {currentText}
+                    <span className={`cursor ${showCursor ? 'opacity-100' : 'opacity-0'} transition-all duration-200`}>
+                      |
+                    </span>
+                  </span>
+                </h2>
+              </div>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3">
+              {/*deskripsi*/}
+              <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-lg">
+                {heroData.description}
+              </p>
+
+              <div className="flex items-center space-x-4">
+                <span className="text-gray-700 dark:text-gray-300 font-medium">Follow me on:</span>
+                {/* Icon Social */}
+                <div className="flex space-x-3">
+                  {heroData.socialLinks.map((social) => (
                     <a
-                        href="#projects"
-                        className="inline-flex h-11 items-center rounded-[10px] bg-accent px-5 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent-ink dark:text-[#0b0d14]"
+                      key={social.id}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center text-gray-700 dark:text-gray-300 hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-1"
                     >
-                        See projects
+                      <i className={`${social.icon} text-lg`}></i>
                     </a>
-                    <a
-                        href={links.linkedin}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-line bg-card px-5 text-sm font-medium text-ink transition-colors duration-150 hover:bg-raised"
-                    >
-                        <i className="bx bxl-linkedin text-base text-ink-3"></i> LinkedIn
-                    </a>
-                    <a href={links.github} target="_blank" rel="noreferrer" className="px-2 text-sm text-ink-2 hover:text-ink">
-                        GitHub
-                    </a>
+                  ))}
                 </div>
+              </div>
+
+
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4">
+                {/* Download Button - Fixed */}
+                <button
+                  onClick={handleDownload}
+                  disabled={isDownloading}
+                  className="inline-flex items-center justify-center px-6 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-semibold rounded-lg hover:bg-gray-800 dark:hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:transform-none"
+                >
+                  {isDownloading ? (
+                    <>
+                      <i className="bx bx-loader-alt bx-spin mr-2"></i>
+                      Downloading...
+                    </>
+                  ) : (
+                    <>
+                      <i className="bx bx-download mr-2"></i>
+                      {heroData.ctaPrimary.label}
+                    </>
+                  )}
+                </button>
+                
+                {/* Contact Button */}
+                <a
+                  href={heroData.ctaSecondary.href}
+                  className="inline-flex items-center justify-center px-6 py-3 border-2 border-gray-900 dark:border-white text-gray-900 dark:text-white font-semibold rounded-lg hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1"
+                >
+                  <i className="bx bx-envelope mr-2"></i>
+                  {heroData.ctaSecondary.label}
+                </a>
+              </div>
+
+
+              {/* Stats Section */}
+              <div className="mt-6" data-aos="fade-up">
+                <h4 className="text-left text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
+                  Quick Stats:
+                </h4>
+                <div className="flex flex-wrap gap-3 justify-start">
+                  {heroData.stats.map((stat) => (
+                    <div
+                      key={stat.id}
+                      className="flex items-center space-x-2 px-3 py-2 bg-white dark:bg-gray-800 rounded-full shadow-md dark:shadow-gray-900/30 border border-gray-300 dark:border-gray-700 hover:border-gray-900 dark:hover:border-white hover:shadow-lg hover:-translate-y-[5px] transition-all duration-300"
+                    >
+                      <i className={`${stat.icon} text-gray-900 dark:text-white text-lg`}></i>
+                      <div className="flex flex-col leading-tight">
+                        <span className="text-xs font-semibold text-gray-900 dark:text-white">
+                          {stat.value}
+                        </span>
+                        <span className="text-[10px] text-gray-600 dark:text-gray-400">
+                          {stat.label}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
             </div>
 
-            <figure className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-line bg-card shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
+
+            {/* Image & Floating Icons Section */}
+            <div className="relative flex justify-center items-center" data-aos="fade-left">
+              <div className="relative z-10">
                 <img
-                    src="/assets/firhan-2-900.jpg"
-                    alt="Firhan Ali Sofi"
-                    width="900"
-                    height="1350"
-                    className="aspect-[4/4] w-full object-cover object-[50%_25%]"
+                  src={heroData.image}
+                  alt="Firhan Ali Sofi Profile"
+                  className="w-80 h-80 lg:w-96 lg:h-96 object-cover rounded-full shadow-2xl dark:shadow-gray-900/50 border-8 border-white dark:border-gray-800 hover:shadow-3xl hover:-translate-y-2 transition-all duration-300"
                 />
-                <dl className="divide-y divide-line">
-                    {LEDGER.map(([k, v]) => (
-                        <div key={k} className="grid grid-cols-[64px_1fr] gap-3 px-4 py-3">
-                            <dt className="font-mono text-xs leading-5 text-ink-3">{k}</dt>
-                            <dd className="text-[13px] leading-5 text-ink">{v}</dd>
-                        </div>
-                    ))}
-                </dl>
-            </figure>
+              </div>
+
+              {/* Floating Tech Icons */}
+              {heroData.floatingIcons.map((tech, index) => {
+                const positions = [
+                  "top-0 left-20",
+                  "top-0 right-0",
+                  "bottom-0 left-10",
+                  "bottom-10 right-12",
+                  "top-20 left-0"
+                ];
+                return (
+                  <div
+                    key={tech.id}
+                    className={`absolute ${positions[index]} w-16 h-16 bg-white dark:bg-gray-800 rounded-full shadow-lg dark:shadow-gray-900/30 flex items-center justify-center hover:scale-110 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 animate-float cursor-pointer`}
+                    style={{
+                      animationDelay: `${index * 0.5}s`
+                    }}
+                    title={tech.label}
+                  >
+                    <i className={`${tech.icon} text-2xl text-gray-700 dark:text-gray-300`}></i>
+                  </div>
+                );
+              })}
+
+            </div>
+          </div>
+
         </div>
+
+
+        <style jsx>{`
+          @keyframes float {
+            0%, 100% {
+              transform: translateY(0px);
+            }
+            50% {
+              transform: translateY(-10px);
+            }
+          }
+          .animate-float {
+            animation: float 3s ease-in-out infinite;
+          }
+          .shadow-3xl {
+            box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.25);
+          }
+          .dark .shadow-3xl {
+            box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.5);
+          }
+          
+          /* Custom typing text styling */
+          .typing-text {
+            display: inline-block;
+          }
+          
+          .cursor {
+            font-weight: 600;
+            color: #1f2937;
+          }
+          
+          .dark .cursor {
+            color: #d1d5db;
+          }
+        `}</style>
+      </div>
     </section>
-);
+  )
+};
 
 export default Hero;

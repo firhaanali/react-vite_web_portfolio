@@ -1,71 +1,255 @@
-import Section from "./Section";
-import { featured, moreProjects } from "../data/profile";
+import { useState } from "react";
 
-// Static class names so Tailwind generates them; one fact keeps to its own width.
-const COLS = { 1: "w-fit", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3" };
+const projectsData = [
+    {
+        id: 1,
+        title: "Sales Forecasting",
+        category: "Data Analytics",
+        description: "Monthly fashion product sales prediction model using XGBoost and Bayesian Optimization.",
+        technologies: ["Python", "XGBoost", "Bayesian Optimization", "Pandas", "Matplotlib"],
+        icon: "bx bx-cart",
+        github: "https://github.com/firhaanali/optimized-sales-forecasting",
+        live: null,
+        color: "#0d6efd"
+    },
+    {
+        id: 2,
+        title: "KUDSMarket Website",
+        category: "Backend",
+        description: " Laravel-based marketplace website to facilitate the buying and selling of products between cooperatives.",
+        technologies: ["Laravel", "Vue.js", "MySQL"],
+        icon: "bx bx-briefcase",
+        github: "https://github.com/firhaanali/berniaga-KUDSMarket",
+        color: "#198754"
+    },
+    {
+        id: 3,
+        title: "E-Commerce Analysis",
+        category: "Data Analytics",
+        description: "Data analysis project focusing on RFM segmentation, cohort analysis, and market basket analysis to uncover customer behavior and optimize marketing strategies.",
+        technologies: ["Python", "RFM", "Cohort Analysis", "Market Basket Analysis"],
+        icon: "bx bx-task",
+        github: "https://github.com/firhaanali/ecommerce-rfm-cohort-marketbasket-analysis",
+        live: null,
+        color: "#fd7e14"
+    },
+    {
+        id: 4,
+        title: "D'Busana Dashboard",
+        category: "E-commerce Analytics",
+        description: "Real-time e-commerce and sales dashboard for D'Busana fashion brand, integrated with marketplace data, performance metrics, and stock analysis.",
+        technologies: ["React.js", "Node.js", "PostgreSQL", "Prisma", "Vite", "Express.js"],
+        icon: "bx bx-line-chart",
+        github: "https://github.com/firhaanali/dashboard_dbusana",
+        live: null,
+        color: "#6610f2"
+    },
+    {
+        id: 5,
+        title: "Marketplace Sales Analytics",
+        category: "Data Analytics",
+        description: "Sales, profit, stock and promotion analytics for TikTok Shop, Shopee and Lazada sellers, synced from the marketplace APIs.",
+        technologies: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript"],
+        icon: "bx bx-store",
+        github: "https://github.com/firhaanali/marketplace-sales-analytics",
+        live: null,
+        color: "#dc3545"
+    },
+    {
+        id: 6,
+        title: "Comparative Forecasting Models",
+        category: "Data Analytics",
+        description: "Sales forecasts with Random Forest, XGBoost, LightGBM and CatBoost, each tuned with Grid Search, Random Search, Bayesian Optimization and Optuna.",
+        technologies: ["Python", "XGBoost", "LightGBM", "CatBoost", "Optuna"],
+        icon: "bx bx-bar-chart-alt-2",
+        github: "https://github.com/firhaanali/comparative-forecasting-models",
+        live: null,
+        color: "#20c997"
+    },
+    {
+        id: 7,
+        title: "Clipper",
+        category: "Digital Marketing",
+        description: "Cuts long campaign videos into vertical, subtitled clips, picks the best moments with an LLM and asks for approval on Telegram.",
+        technologies: ["Python", "Whisper", "LLM", "Telegram Bot"],
+        icon: "bx bx-video",
+        github: "https://github.com/firhaanali/clipper",
+        live: null,
+        color: "#0d6efd"
+    },
+    {
+        id: 8,
+        title: "D'Busana Company Profile",
+        category: "Frontend",
+        description: "Official company profile website of D'Busana, a fashion business.",
+        technologies: ["Next.js", "TypeScript"],
+        icon: "bx bx-building",
+        github: "https://github.com/firhaanali/company-profile",
+        live: null,
+        color: "#fd7e14"
+    },
+    {
+        id: 9,
+        title: "Tidy",
+        category: "Backend",
+        description: "Safe disk cleaner CLI for developer caches on macOS.",
+        technologies: ["Go", "CLI", "macOS"],
+        icon: "bx bx-terminal",
+        github: "https://github.com/firhaanali/tidy",
+        live: null,
+        color: "#6610f2"
+    }
+];
 
-const Featured = ({ p, i }) => (
-    <article className="rounded-2xl border border-line bg-card p-6 sm:p-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <p className="font-mono text-xs text-ink-3">Featured {String(i + 1).padStart(2, "0")}</p>
-            <a
-                href={p.repo}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-accent-ink transition-colors duration-150 hover:text-accent"
-            >
-                <i className="bx bxl-github text-base"></i> Repository
-            </a>
-        </div>
-        <h3 className="mt-3 text-2xl font-medium tracking-[-0.01em] text-ink">{p.title}</h3>
-        <p className="mt-2 max-w-2xl text-[15px] leading-7 text-ink-2">{p.problem}</p>
+const Projects = () => {
+    const [activeTab, setActiveTab] = useState('all');
+    const [hoveredProject, setHoveredProject] = useState(null);
 
-        <ul className="mt-5 space-y-2">
-            {p.built.map((b) => (
-                <li key={b} className="flex gap-3 text-[15px] leading-6 text-ink">
-                    <span className="mt-[11px] h-px w-3 shrink-0 bg-accent" />
-                    <span>{b}</span>
-                </li>
-            ))}
-        </ul>
+    const getColorClasses = (color) => {
+        const colorMap = {
+            '#0d6efd': { bg: 'bg-blue-500', text: 'text-blue-500', bgLight: 'bg-blue-50', border: 'border-blue-500' },
+            '#198754': { bg: 'bg-green-500', text: 'text-green-500', bgLight: 'bg-green-50', border: 'border-green-500' },
+            '#fd7e14': { bg: 'bg-orange-500', text: 'text-orange-500', bgLight: 'bg-orange-50', border: 'border-orange-500' },
+            '#6610f2': { bg: 'bg-purple-500', text: 'text-purple-500', bgLight: 'bg-purple-50', border: 'border-purple-500' },
+            '#dc3545': { bg: 'bg-red-500', text: 'text-red-500', bgLight: 'bg-red-50', border: 'border-red-500' },
+            '#20c997': { bg: 'bg-teal-500', text: 'text-teal-500', bgLight: 'bg-teal-50', border: 'border-teal-500' }
+        };
+        return colorMap[color] || colorMap['#0d6efd'];
+    };
 
-        <dl className={`mt-6 grid gap-px overflow-hidden rounded-xl border border-line bg-line ${COLS[p.facts.length]}`}>
-            {p.facts.map(([k, v]) => (
-                <div key={k} className="bg-card px-4 py-3">
-                    <dt className="font-mono text-xs text-ink-3">{k}</dt>
-                    <dd className="mt-1 text-[15px] font-medium tabular-nums text-ink">{v}</dd>
+    const filteredProjects = activeTab === 'all'
+        ? projectsData
+        : projectsData.filter(project => project.category.toLowerCase() === activeTab);
+
+    return (
+        <section className="py-20 bg-gray-50 dark:bg-gray-800 overflow-hidden" id="projects">
+            <div className="container">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    {/* Header */}
+                    <div className="text-center mb-16" data-aos="fade-up">
+                        <h2 className="text-4xl lg:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+                            Projects & <span className="text-blue-600 dark:text-blue-400">Portfolio</span>
+                        </h2>
+                        <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                            A showcase of my work, demonstrating technical expertise and problem-solving skills across various domains
+                        </p>
+                    </div>
+
+                    {/* Tab Navigation */}
+                    <div className="flex justify-center mb-12" data-aos="fade-up">
+                        <div className="flex flex-wrap justify-center gap-2 sm:gap-4 bg-white dark:bg-gray-900 p-2 rounded-full shadow-lg border border-gray-200 dark:border-gray-700 overflow-x-auto sm:flex-nowrap">
+                            <button
+                                onClick={() => setActiveTab('all')}
+                                className={`px-4 py-2 sm:px-6 sm:py-3 rounded-full font-semibold transition-all duration-300 flex items-center space-x-2 text-sm sm:text-base ${activeTab === 'all'
+                                    ? 'bg-blue-600 text-white shadow-lg'
+                                    : 'text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400'
+                                    }`}
+                            >
+                                <i className="bx bx-grid-alt text-lg sm:text-xl"></i>
+                                <span>All</span>
+                            </button>
+                            <button
+                                onClick={() => setActiveTab('data analytics')}
+                                className={`px-4 py-2 sm:px-6 sm:py-3 rounded-full font-semibold transition-all duration-300 flex items-center space-x-2 text-sm sm:text-base ${activeTab === 'data analytics'
+                                    ? 'bg-blue-600 text-white shadow-lg'
+                                    : 'text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400'
+                                    }`}
+                            >
+                                <i className="bx bx-laptop text-lg sm:text-xl"></i>
+                                <span>Data Analytics</span>
+                            </button>
+                            <button
+                                onClick={() => setActiveTab('backend')}
+                                className={`px-4 py-2 sm:px-6 sm:py-3 rounded-full font-semibold transition-all duration-300 flex items-center space-x-2 text-sm sm:text-base ${activeTab === 'backend'
+                                    ? 'bg-blue-600 text-white shadow-lg'
+                                    : 'text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400'
+                                    }`}
+                            >
+                                <i className="bx bx-server text-lg sm:text-xl"></i>
+                                <span>Backend</span>
+                            </button>
+                            <button
+                                onClick={() => setActiveTab('digital marketing')}
+                                className={`px-4 py-2 sm:px-6 sm:py-3 rounded-full font-semibold transition-all duration-300 flex items-center space-x-2 text-sm sm:text-base ${activeTab === 'digital marketing'
+                                    ? 'bg-blue-600 text-white shadow-lg'
+                                    : 'text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400'
+                                    }`}
+                            >
+                                <i className="bx bx-code-curly text-lg sm:text-xl"></i>
+                                <span>Digital Marketing</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Projects Grid */}
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {filteredProjects.map((project) => {
+                            const colorClasses = getColorClasses(project.color);
+                            return (
+                                <div
+                                    key={project.id}
+                                    className={`group relative bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border-2 ${hoveredProject === project.id ? colorClasses.border : 'border-transparent'
+                                        } cursor-pointer ${hoveredProject === project.id
+                                            ? 'z-[20] -translate-y-2'
+                                            : 'z-0 hover:-translate-y-1'
+                                        }`}
+                                    onMouseEnter={() => setHoveredProject(project.id)}
+                                    onMouseLeave={() => setHoveredProject(null)}
+                                >
+
+                                    <div className="text-center opacity-100">
+                                        <div className={`w-16 h-16 ${colorClasses.bg} rounded-full flex items-center justify-center text-white mx-auto mb-4 shadow-lg transition-all duration-300 ${hoveredProject === project.id ? 'scale-110 rotate-12' : ''}`}>
+                                            <i className={`bx ${project.icon} text-2xl`}></i>
+                                        </div>
+                                        <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+                                            {project.title}
+                                        </h4>
+                                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+                                            {project.description}
+                                        </p>
+                                        <div className="flex flex-wrap justify-center gap-2 mb-4">
+                                            {project.technologies.map((tech, index) => (
+                                                <span
+                                                    key={index}
+                                                    className={`text-xs font-semibold ${colorClasses.bgLight} ${colorClasses.text} px-2 py-1 rounded-full`}
+                                                >
+                                                    {tech}
+                                                </span>
+                                            ))}
+                                        </div>
+                                        <div className="flex justify-center space-x-4">
+                                            {project.github && (
+                                                <a
+                                                    href={project.github}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className={`text-sm ${colorClasses.text} hover:underline flex items-center space-x-1`}
+                                                >
+                                                    <i className="bx bxl-github text-lg"></i>
+                                                    <span>GitHub</span>
+                                                </a>
+                                            )}
+                                            {project.live && (
+                                                <a
+                                                    href={project.live}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className={`text-sm ${colorClasses.text} hover:underline flex items-center space-x-1`}
+                                                >
+                                                    <i className="bx bx-link-external text-lg"></i>
+                                                    <span>Live Demo</span>
+                                                </a>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
                 </div>
-            ))}
-        </dl>
-
-        <p className="mt-5 font-mono text-xs text-ink-3">{p.stack.join(" · ")}</p>
-    </article>
-);
-
-const Projects = () => (
-    <Section id="projects" lead="05 · Projects" title="Selected work">
-        <div className="space-y-6">
-            {featured.map((p, i) => <Featured key={p.title} p={p} i={i} />)}
-        </div>
-
-        <h3 className="mt-14 text-sm font-medium text-ink">More projects</h3>
-        <ul className="mt-3 divide-y divide-line border-y border-line">
-            {moreProjects.map((p) => (
-                <li key={p.title}>
-                    <a
-                        href={p.repo}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="group grid gap-1 py-4 transition-colors duration-150 sm:grid-cols-[220px_1fr_auto] sm:items-baseline sm:gap-6"
-                    >
-                        <span className="text-[15px] font-medium text-ink group-hover:text-accent-ink">{p.title}</span>
-                        <span className="text-sm text-ink-2">{p.note}</span>
-                        <span className="font-mono text-xs text-ink-3">{p.stack}</span>
-                    </a>
-                </li>
-            ))}
-        </ul>
-    </Section>
-);
+            </div>
+        </section>
+    );
+};
 
 export default Projects;

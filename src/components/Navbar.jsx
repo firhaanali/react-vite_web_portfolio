@@ -76,13 +76,13 @@ const Navbar = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex justify-between h-16">
               <div className="flex items-center">
-                <span className="text-2xl flex items-center font-bold text-gray-800 dark:text-white">
-                  <i className="bx bx-code mr-0.5"></i> My Portfolio
+                <span className="text-2xl flex items-center whitespace-nowrap font-bold text-gray-800 dark:text-white">
+                  <i className="bx bx-code mr-0.5"></i> Firhan Ali Sofi
                 </span>
               </div>
 
               {/* Desktop Menu */}
-              <div className="hidden md:flex items-center space-x-4">
+              <div className="hidden xl:flex items-center space-x-4">
                 {navbarData.map((item) => (
                   <a
                     key={item.id}
@@ -108,7 +108,7 @@ const Navbar = () => {
               </div>
 
               {/* Mobile Menu Button */}
-              <div className="md:hidden flex items-center">
+              <div className="xl:hidden flex items-center">
                 <button
                   onClick={toggleMenu}
                   className="inline-flex items-center justify-center text-3xl p-2 rounded-md text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
@@ -136,7 +136,7 @@ const Navbar = () => {
         {/* Header */}
         <div className="flex justify-between items-center p-4 border-b-2 border-gray-200 dark:border-gray-700">
           <span className="font-semibold text-gray-800 dark:text-white">
-            <i className="bx bx-code mr-1"></i>My Portfolio
+            <i className="bx bx-code mr-1"></i>Firhan Ali Sofi
           </span>
           <button
             onClick={toggleMenu}

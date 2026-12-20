@@ -2,7 +2,7 @@ const heroData = {
   id: "home",
   greeting: "Hi, I’m Firhan",
   title: [
-    "Aspiring Data Analyst",
+    "E-commerce Data Analyst",
     "Explorer of Patterns in Data",
     "Storyteller through Visualization",
     "Data-Driven Decision Maker"

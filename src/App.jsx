@@ -5,6 +5,7 @@ import Skills from "./components/Skills";
 import Projects from "./components/Project";
 import Contact from "./components/Contact";
 import About from "./components/About";
+import Experience from "./components/Experience";
 import ScrollTop from "./components/ScrollToTop";
 import Footer from "./components/Footer";
 function App() {
@@ -13,6 +14,7 @@ function App() {
       <Navbar />
       <Hero />
       <About />
+      <Experience />
       <Education />
       <Skills />
       <Projects />

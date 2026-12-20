@@ -5,7 +5,7 @@ const personalInfoData = [
     id: 1,
     category: "Bio",
     details:
-      "Fresh graduate Informatika UPN 'Veteran' Jawa Timur yang memiliki minat kuat dalam bidang Data Analytics. Memiliki pengalaman proyek dalam analisis data, visualisasi dashboard, dan pemodelan machine learning menggunakan Python, SQL, Excel, dan Power BI.",
+      "Lulusan Informatika UPN 'Veteran' Jawa Timur, kini Technology Assurance & Data Analytics di CIMB Niaga. Memiliki pengalaman proyek dalam analisis data, visualisasi dashboard, dan pemodelan machine learning menggunakan Python, SQL, Excel, dan Power BI.",
     icon: "bx bx-id-card",
     color: "#0d6efd",
   },
@@ -44,7 +44,7 @@ const personalInfoData = [
     id: 6,
     category: "Education Summary",
     details:
-      "S1 Informatika, Universitas Pembangunan Nasional 'Veteran' Jawa Timur (2020–2024). Sertifikasi: AIBIZ & DSBIZ (CertNexus), Google Data Analytics (Coursera).",
+      "S1 Informatika, Universitas Pembangunan Nasional 'Veteran' Jawa Timur (2021–2025). Sertifikasi: AIBIZ & DSBIZ (CertNexus), Google Data Analytics (Coursera).",
     icon: "bx bx-book",
     color: "#20c997",
   },

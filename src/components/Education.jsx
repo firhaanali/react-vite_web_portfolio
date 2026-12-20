@@ -12,11 +12,7 @@ const educationData = [
         status: "Graduated",
         description: "During college, I focused on data analysis, machine learning, and application development based on Python and SQL. My final project combined a XGBoost model with hyperparameter optimization for predicting sales in d'busana company.",
         courses: ["Data Mining", "Machine Learning", "Database Systems", "Python Programming", "Artificial Intelligence", "Big Data Analytics"],
-        achievements: [
-            "Dean's List for 6 consecutive semesters",
-            "Best Capstone Project Award 2020",
-            "Programming Competition 2nd Place"
-        ],
+        achievements: [],
         icon: "bx-book-open",
         color: "#0d6efd"
     },
@@ -27,15 +23,11 @@ const educationData = [
         institution: "Bangkit Academy led by Google, Tokopedia, Gojek, and Traveloka",
         period: "2023 - 2024",
         location: "Online Certification",
-        gpa: "Outstanding",
+        gpa: null,
         status: "Certified",
         description: "A 24-week intensive program covering modern Android app development using Kotlin, Clean Architecture, Firebase, and Jetpack Compose. The final project focuses on a mobile-based solution for real-time road damage detection.",
         courses: ["Kotlin Programming", "Android Jetpack Compose", "MVVM Architecture", "Firebase Integration", "UI/UX Design for Mobile", "Capstone Project Development"],
-        achievements: [
-            "Top 10% of cohort",
-            "Successfully deployed 5 full-stack applications",
-            "Mentored junior bootcamp students"
-        ],
+        achievements: [],
         icon: "bx-code-curly",
         color: "#198754"
     },
@@ -65,9 +57,9 @@ const educationData = [
         institution: "SMA Negeri 1 Waru",
         period: "2018 - 2021",
         location: "Sidoarjo, Indonesia",
-        gpa: "90.5/100",
+        gpa: null,
         status: "Graduated",
-        description: "Strong foundation in mathematics, physics, and computer science. Active in programming club and mathematics olympiad competitions.",
+        description: "Strong foundation in mathematics, physics, and computer science.",
         courses: ["Advanced Mathematics", "Physics", "Computer Science", "English", "Chemistry", "Biology"],
         achievements: [
             "Learn the basics of algorithms and programming logic",
@@ -80,10 +72,7 @@ const educationData = [
 ];
 
 const certificationData = [
-    { name: "Google Data Analytics Professional Certificate", issuer: "Coursera", year: "2025", icon: "bxl-react" },
-    { name: "Node.js Certified Developer", issuer: "OpenJS Foundation", year: "2021", icon: "bxl-nodejs" },
-    { name: "MongoDB Associate", issuer: "MongoDB Inc.", year: "2021", icon: "bx-data" },
-    { name: "JavaScript Algorithms", issuer: "freeCodeCamp", year: "2020", icon: "bxl-javascript" }
+    { name: "Google Data Analytics Professional Certificate", issuer: "Coursera", year: "2025", icon: "bxl-google" }
 ];
 
 const Education = () => {
@@ -186,9 +175,11 @@ const Education = () => {
                                                         </span>
                                                     </div>
                                                     <div className="flex gap-2">
+                                                        {education.gpa && (
                                                         <span className={`px-3 py-1 ${colorClasses.bgLight} ${colorClasses.text} rounded-full text-sm font-semibold`}>
                                                             GPA: {education.gpa}
                                                         </span>
+                                                        )}
                                                         <span className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">
                                                             {education.status}
                                                         </span>
@@ -222,6 +213,7 @@ const Education = () => {
                                             </div>
 
                                             {/* Achievements */}
+                                            {education.achievements.length > 0 && (
                                             <div>
                                                 <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Notable Achievements:</p>
                                                 <ul className="space-y-1">
@@ -233,6 +225,7 @@ const Education = () => {
                                                     ))}
                                                 </ul>
                                             </div>
+                                            )}
                                         </div>
                                     </div>
                                 );
@@ -242,9 +235,9 @@ const Education = () => {
 
                     {/* Certifications Tab */}
                     {activeTab === 'certifications' && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div className="flex flex-wrap justify-center gap-6">
                             {certificationData.map((cert, index) => (
-                                <div key={index} className="group" data-aos="fade-up">
+                                <div key={index} className="group w-full sm:w-80" data-aos="fade-up">
                                     <div
                                         className={`bg-gray-50 dark:bg-gray-800 rounded-2xl p-6 text-center shadow-lg hover:shadow-2xl transition-all duration-300 border-2 relative overflow-hidden cursor-pointer ${hoveredCert === index
                                                 ? 'border-blue-500 -translate-y-2 scale-105'

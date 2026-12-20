@@ -5,12 +5,12 @@ const technicalSkillsData = [
         id: 1,
         category: "Data Analyst",
         skills: [
-            { name: "Python", level: 95, icon: "bxl-react", color: "#61DAFB" },
-            { name: "SQL", level: 90, icon: "bxl-javascript", color: "#F7DF1E" },
-            { name: "Excel", level: 85, icon: "bxl-typescript", color: "#3178C6" },
-            { name: "Power BI", level: 95, icon: "bxl-html5", color: "#E34F26" },
-            { name: "Pandas", level: 90, icon: "bxl-css3", color: "#1572B6" },
-            { name: "Matplotlib", level: 88, icon: "bxl-tailwind-css", color: "#06B6D4" }
+            { name: "Python", level: 95, icon: "bxl-python", color: "#61DAFB" },
+            { name: "SQL", level: 90, icon: "bx-data", color: "#F7DF1E" },
+            { name: "Excel", level: 85, icon: "bx-spreadsheet", color: "#3178C6" },
+            { name: "Power BI", level: 95, icon: "bx-bar-chart-alt-2", color: "#E34F26" },
+            { name: "Pandas", level: 90, icon: "bx-table", color: "#1572B6" },
+            { name: "Matplotlib", level: 88, icon: "bx-line-chart", color: "#06B6D4" }
         ],
         icon: "bx-laptop",
         color: "#0d6efd"
@@ -19,12 +19,12 @@ const technicalSkillsData = [
         id: 2,
         category: "Backend Development",
         skills: [
-            { name: "Laravel", level: 88, icon: "bxl-nodejs", color: "#339933" },
+            { name: "Laravel", level: 88, icon: "bxl-php", color: "#339933" },
             { name: "Next.js", level: 85, icon: "bx-server", color: "#000000" },
             { name: "PHP", level: 80, icon: "bxl-php", color: "#777BB4" },
-            { name: "MySQL", level: 75, icon: "bxl-python", color: "#3776AB" },
+            { name: "MySQL", level: 75, icon: "bx-data", color: "#3776AB" },
             { name: "REST API", level: 78, icon: "bx-code-block", color: "#FF2D20" },
-            { name: "Authentication", level: 90, icon: "bx-network-chart", color: "#FF6B35" }
+            { name: "Authentication", level: 90, icon: "bx-lock-alt", color: "#FF6B35" }
         ],
         icon: "bx-server",
         color: "#198754"
@@ -33,12 +33,12 @@ const technicalSkillsData = [
         id: 3,
         category: "Digital Marketing",
         skills: [
-            { name: "Canva", level: 85, icon: "bx-data", color: "#47A248" },
-            { name: "Tiktok Ads Manager/GMV Max Product", level: 88, icon: "bx-cylinder", color: "#4479A1" },
-            { name: "Shopee Campaigns", level: 82, icon: "bx-data", color: "#336791" },
-            { name: "Google Analytics", level: 80, icon: "bxl-aws", color: "#FF9900" },
-            { name: "Meta Business Suite", level: 75, icon: "bxl-firebase", color: "#FFCA28" },
-            { name: "Email Marketing", level: 70, icon: "bx-memory-card", color: "#DC382D" }
+            { name: "Canva", level: 85, icon: "bx-palette", color: "#47A248" },
+            { name: "Tiktok Ads Manager/GMV Max Product", level: 88, icon: "bxl-tiktok", color: "#4479A1" },
+            { name: "Shopee Campaigns", level: 82, icon: "bx-store", color: "#336791" },
+            { name: "Google Analytics", level: 80, icon: "bxl-google", color: "#FF9900" },
+            { name: "Meta Business Suite", level: 75, icon: "bxl-meta", color: "#FFCA28" },
+            { name: "Email Marketing", level: 70, icon: "bx-envelope", color: "#DC382D" }
         ],
         icon: "bx-cloud",
         color: "#fd7e14"

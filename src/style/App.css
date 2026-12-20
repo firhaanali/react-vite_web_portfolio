@@ -1,8 +1,0 @@
-body {
-  scroll-behavior: smooth;
-  min-height: 100vh;
-}
-
-section {
-  overflow: hidden;
-}

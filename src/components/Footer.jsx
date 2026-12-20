@@ -1,15 +1,10 @@
-const Footer = () => {
-    return (
-        <footer className="bg-gray-900 dark:bg-gray-950 text-white py-6" id="footer">
-            <div className="container">
-                <div className="max-w-7xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-                        <p className="text-gray-400 text-sm">
-                            &copy; {new Date().getFullYear()} Firhan Ali Sofi. All rights reserved.
-                        </p>
-                </div>
-            </div>
-        </footer>
-    );
-};
+const Footer = () => (
+    <footer className="border-t border-line py-8">
+        <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-4 font-mono text-xs text-ink-3 sm:px-6">
+            <span>© {new Date().getFullYear()} Firhan Ali Sofi</span>
+            <span>Sidoarjo, Indonesia</span>
+        </div>
+    </footer>
+);
 
 export default Footer;

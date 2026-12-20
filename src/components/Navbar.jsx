@@ -1,180 +1,81 @@
-import { useState, useEffect } from "react";
-import { navbarData } from "../data/navbarData.jsx";
+import { useEffect, useState } from "react";
+
+const LINKS = [
+    { href: "#about", label: "About" },
+    { href: "#experience", label: "Experience" },
+    { href: "#education", label: "Education" },
+    { href: "#skills", label: "Skills" },
+    { href: "#projects", label: "Projects" },
+    { href: "#contact", label: "Contact" },
+];
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    return document.documentElement.classList.contains("dark");
-  });
-  const [activeId, setActiveId] = useState(null);
+    const [open, setOpen] = useState(false);
+    const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
+    const [active, setActive] = useState("");
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
+    useEffect(() => {
+        document.documentElement.classList.toggle("dark", dark);
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch { /* storage blocked */ }
+    }, [dark]);
 
-  const toggleDarkMode = () => {
-    setIsDarkMode(!isDarkMode);
-  };
+    // Highlight the section in view, so the bar works as a table of contents.
+    useEffect(() => {
+        const sections = LINKS.map((l) => document.querySelector(l.href)).filter(Boolean);
+        const io = new IntersectionObserver(
+            (entries) => entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
+            { rootMargin: "-45% 0px -50% 0px" },
+        );
+        sections.forEach((s) => io.observe(s));
+        return () => io.disconnect();
+    }, []);
 
-  useEffect(() => {
-    // Apply dark mode class to html element and save to localStorage
-    if (isDarkMode) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
-  }, [isDarkMode]);
+    const link = (l) => (
+        <a
+            key={l.href}
+            href={l.href}
+            onClick={() => setOpen(false)}
+            aria-current={active === l.href ? "true" : undefined}
+            className={`rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${
+                active === l.href ? "bg-raised text-ink" : "text-ink-2 hover:text-ink"
+            }`}
+        >
+            {l.label}
+        </a>
+    );
 
-  useEffect(() => {
-    // Set active menu item based on URL hash
-    const handleHashChange = () => {
-      const currentHash = window.location.hash || "#home"; // Default to #home if no hash
-      const activeItem = navbarData.find((item) => item.href === currentHash);
-      setActiveId(activeItem ? activeItem.id : null);
-    };
-
-    // Initial check
-    handleHashChange();
-
-    // Listen for hash changes
-    window.addEventListener("hashchange", handleHashChange);
-
-    // Optional: Scroll-based active menu (if you want to update based on scroll position)
-    const handleScroll = () => {
-      const sections = navbarData.map((item) => ({
-        id: item.id,
-        element: document.querySelector(item.href),
-      }));
-
-      let currentActiveId = null;
-      for (const section of sections) {
-        if (section.element) {
-          const rect = section.element.getBoundingClientRect();
-          if (rect.top <= 100 && rect.bottom >= 100) {
-            currentActiveId = section.id;
-            break;
-          }
-        }
-      }
-      setActiveId(currentActiveId);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("hashchange", handleHashChange);
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  return (
-    <>
-      <nav className="bg-white dark:bg-gray-900 overflow-hidden shadow-lg fixed py-1.5 w-full z-50" data-aos="fade-down">
-        <div className="container">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between h-16">
-              <div className="flex items-center">
-                <span className="text-2xl flex items-center font-bold text-gray-800 dark:text-white">
-                  <i className="bx bx-code mr-0.5"></i> My Portfolio
-                </span>
-              </div>
-
-              {/* Desktop Menu */}
-              <div className="hidden md:flex items-center space-x-4">
-                {navbarData.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    className={`flex items-center px-3 py-2 rounded-md text-sm font-semibold transition-colors duration-200 ${
-                      activeId === item.id
-                        ? "bg-gray-800 text-white shadow-lg"
-                        : "text-gray-700 dark:text-gray-300 hover:bg-gray-800 dark:hover:bg-gray-700 hover:text-white hover:shadow-lg"
-                    }`}
-                  >
-                    <i className={`${item.icon} mr-2`}></i>
-                    {item.label}
-                  </a>
-                ))}
-                {/* Dark Mode Toggle Button (Desktop) */}
+    return (
+        <nav className="fixed inset-x-0 top-0 z-50 border-b border-line bg-page/90 backdrop-blur">
+            <div className="mx-auto flex h-16 max-w-5xl items-center gap-4 px-4 sm:px-6">
+                <a href="#home" className="text-[17px] font-semibold tracking-[-0.01em] text-ink">
+                    Firhan Ali Sofi
+                </a>
+                <div className="ml-auto hidden items-center gap-1 md:flex">{LINKS.map(link)}</div>
                 <button
-                  onClick={toggleDarkMode}
-                  className="p-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200"
-                  aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+                    type="button"
+                    onClick={() => setDark((d) => !d)}
+                    aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+                    className="ml-auto flex h-9 w-9 items-center justify-center rounded-lg text-ink-3 transition-colors duration-150 hover:bg-raised hover:text-ink md:ml-0"
                 >
-                  <i className={`bx ${isDarkMode ? "bx-sun" : "bx-moon"} text-xl`}></i>
+                    <i className={`bx ${dark ? "bx-sun" : "bx-moon"} text-lg`}></i>
                 </button>
-              </div>
-
-              {/* Mobile Menu Button */}
-              <div className="md:hidden flex items-center">
                 <button
-                  onClick={toggleMenu}
-                  className="inline-flex items-center justify-center text-3xl p-2 rounded-md text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700"
+                    type="button"
+                    onClick={() => setOpen((o) => !o)}
+                    aria-label="Menu"
+                    aria-expanded={open}
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-2 transition-colors duration-150 hover:bg-raised md:hidden"
                 >
-                  <i className={isOpen ? "bx bx-x" : "bx bx-menu"}></i>
+                    <i className={`bx ${open ? "bx-x" : "bx-menu"} text-xl`}></i>
                 </button>
-              </div>
             </div>
-          </div>
-        </div>
-      </nav>
-
-      {/* Overlay */}
-      <div
-        className={`fixed inset-0 z-40 ${isOpen ? "block" : "hidden"}`}
-        onClick={toggleMenu}
-      ></div>
-
-      {/* Offcanvas Menu */}
-      <div
-        className={`fixed top-0 right-0 h-full w-64 bg-white dark:bg-gray-900 shadow-lg z-50 transform transition-transform duration-300 ${
-          isOpen ? "translate-x-0" : "translate-x-full"
-        }`}
-      >
-        {/* Header */}
-        <div className="flex justify-between items-center p-4 border-b-2 border-gray-200 dark:border-gray-700">
-          <span className="font-semibold text-gray-800 dark:text-white">
-            <i className="bx bx-code mr-1"></i>My Portfolio
-          </span>
-          <button
-            onClick={toggleMenu}
-            className="p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700"
-          >
-            <i className="bx bx-x text-xl text-gray-600 dark:text-gray-400"></i>
-          </button>
-        </div>
-
-        {/* Menu Items */}
-        <div className="p-4">
-          {navbarData.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              onClick={toggleMenu}
-              className={`flex items-center px-3 py-3 mb-2 rounded-md transition-colors duration-200 ${
-                activeId === item.id
-                  ? "bg-gray-800 text-white"
-                  : "text-gray-700 dark:text-gray-300 hover:bg-gray-800 dark:hover:bg-gray-700 hover:text-white"
-              }`}
-            >
-              <i className={`${item.icon} mr-3`}></i>
-              {item.label}
-            </a>
-          ))}
-          {/* Dark Mode Toggle Button (Mobile) */}
-          <button
-            onClick={toggleDarkMode}
-            className={`flex items-center px-3 py-3 mb-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-800 dark:hover:bg-gray-700 hover:text-white transition-colors duration-200 w-full`}
-          >
-            <i className={`bx ${isDarkMode ? "bx-sun" : "bx-moon"} mr-3`}></i>
-            {isDarkMode ? "Light Mode" : "Dark Mode"}
-          </button>
-        </div>
-      </div>
-    </>
-  );
+            {open && (
+                <div className="border-t border-line bg-page px-4 py-2 md:hidden">
+                    <div className="flex flex-col">{LINKS.map(link)}</div>
+                </div>
+            )}
+        </nav>
+    );
 };
 
 export default Navbar;

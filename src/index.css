@@ -5,3 +5,7 @@ html, body {
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Tailwind v4's container sets a max width but no auto margins, which left every section off-center on wide screens. */
+@utility container {
+    margin-inline: auto;
+}

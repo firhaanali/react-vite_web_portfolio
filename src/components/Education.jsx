@@ -13,42 +13,22 @@ const educationData = [
         description: "During college, I focused on data analysis, machine learning, and application development based on Python and SQL. My final project combined a XGBoost model with hyperparameter optimization for predicting sales in d'busana company.",
         courses: ["Data Mining", "Machine Learning", "Database Systems", "Python Programming", "Artificial Intelligence", "Big Data Analytics"],
         achievements: [],
+        programs: [
+            {
+                name: "Bangkit Academy, Mobile Development",
+                org: "Google, Tokopedia, Gojek, and Traveloka (Kampus Merdeka)",
+                when: "Semester 5, 2023 - 2024",
+                detail: "24-week program in Android development with Kotlin, Jetpack Compose and Firebase. Capstone: real-time road damage detection app.",
+            },
+            {
+                name: "IBM SkillsBuild for AI & Cybersecurity",
+                org: "IBM and Skilvul (Kampus Merdeka)",
+                when: "Semester 6, 2024",
+                detail: "Fundamentals of artificial intelligence and cybersecurity, with practical modules and a project-based final exam.",
+            },
+        ],
         icon: "bx-book-open",
         color: "#0d6efd"
-    },
-    {
-        id: 2,
-        degree: "Mobile Development Trainee",
-        major: "Independent Study Program (Kampus Merdeka)",
-        institution: "Bangkit Academy led by Google, Tokopedia, Gojek, and Traveloka",
-        period: "2023 - 2024",
-        location: "Online Certification",
-        gpa: null,
-        status: "Certified",
-        description: "A 24-week intensive program covering modern Android app development using Kotlin, Clean Architecture, Firebase, and Jetpack Compose. The final project focuses on a mobile-based solution for real-time road damage detection.",
-        courses: ["Kotlin Programming", "Android Jetpack Compose", "MVVM Architecture", "Firebase Integration", "UI/UX Design for Mobile", "Capstone Project Development"],
-        achievements: [],
-        icon: "bx-code-curly",
-        color: "#198754"
-    },
-    {
-        id: 3,
-        degree: "IBM Skillsbuild for AI & Cybersecurity",
-        major: "Independent Study Program (Kampus Merdeka)",
-        institution: "Skilvul",
-        period: "2024",
-        location: "Online Certification",
-        gpa: "Certified",
-        status: "Certified",
-        description: "The self-paced learning program, organized by IBM and Skilvul, focuses on the fundamentals of artificial intelligence (AI) and cybersecurity. Participants are given practical modules and project-based exams.",
-        courses: ["Introduction to AI", "Machine Learning Concepts", "Ethics in AI", "Cybersecurity Fundamentals", "Threat Detection", "Secure Application Development"],
-        achievements: [
-            "Complete all AI & Cybersecurity modules",
-            "Earn an official badge from IBM SkillsBuild",
-            "Participate in a final project on data security and responsible AI"
-        ],
-        icon: "bx-cloud",
-        color: "#fd7e14"
     },
     {
         id: 4,
@@ -191,6 +171,24 @@ const Education = () => {
                                             <p className="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
                                                 {education.description}
                                             </p>
+
+                                            {education.programs?.length > 0 && (
+                                                <div className="mb-4">
+                                                    <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Programs during my studies:</p>
+                                                    <div className="space-y-3">
+                                                        {education.programs.map((pr) => (
+                                                            <div key={pr.name} className="rounded-xl bg-white dark:bg-gray-900 p-4 border border-gray-200 dark:border-gray-700">
+                                                                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                                                                    <p className="font-semibold text-gray-900 dark:text-white">{pr.name}</p>
+                                                                    <span className="text-xs text-gray-500 dark:text-gray-400">{pr.when}</span>
+                                                                </div>
+                                                                <p className="text-sm text-blue-600 dark:text-blue-400">{pr.org}</p>
+                                                                <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{pr.detail}</p>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            )}
 
                                             {/* Courses */}
                                             <div className="mb-4">
